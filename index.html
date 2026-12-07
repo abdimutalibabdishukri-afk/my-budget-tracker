@@ -1,9 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SpendWise Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,21 +21,19 @@
 
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="logo">
-                SpendWise
-            </div>
+            <div class="logo">SpendWise</div>
 
             <nav class="navigation">
-                <a href="#" class="nav-item active">Dashboard</a>
-                <a href="#" class="nav-item">Expenses</a>
-                <a href="#" class="nav-item">Budget</a>
-                <a href="#" class="nav-item">Savings</a>
-                <a href="#" class="nav-item">Reports</a>
+                <a href="#dashboard" class="nav-item active">Dashboard</a>
+                <a href="#expenses" class="nav-item">Expenses</a>
+                <a href="#budget" class="nav-item">Budget</a>
+                <a href="#savings" class="nav-item">Savings</a>
+                <a href="#reports" class="nav-item">Reports</a>
             </nav>
         </aside>
 
         <!-- Main Content -->
-        <main class="main-content">
+        <main class="main-content" id="dashboard">
 
             <!-- Header -->
             <header class="header">
@@ -76,7 +82,7 @@
                     <strong>KSh 3,500</strong>
                 </article>
 
-                <article class="category-card">
+                <article class="category-card" id="savings">
                     <div>
                         <h2>Savings</h2>
                         <p>Monthly savings</p>
@@ -93,6 +99,126 @@
                 </article>
 
             </section>
+
+            <!-- Add Expense Form -->
+            <section class="expense-section" id="expenses">
+
+                <h2>Add New Expense</h2>
+                <p>Enter your expense details below.</p>
+
+                <form class="expense-form">
+
+                    <div class="form-group">
+                        <label for="expense-name">Expense Name</label>
+                        <input
+                            type="text"
+                            id="expense-name"
+                            placeholder="e.g. Groceries"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (KSh)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="e.g. 1500"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Rent</option>
+                            <option>Entertainment</option>
+                            <option>Utilities</option>
+                            <option>Savings</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        Add Expense
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Expense Table -->
+            <section class="expense-section" id="budget">
+
+                <h2>Your Expenses</h2>
+                <p>Here is a summary of your recent transactions.</p>
+
+                <div class="table-container">
+                    <table class="expense-table">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Amount</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Groceries</td>
+                                <td>KSh 2,500</td>
+                                <td>Food</td>
+                                <td>2026-12-01</td>
+                            </tr>
+
+                            <tr>
+                                <td>Bus Fare</td>
+                                <td>KSh 800</td>
+                                <td>Transport</td>
+                                <td>2026-12-02</td>
+                            </tr>
+
+                            <tr>
+                                <td>House Rent</td>
+                                <td>KSh 10,000</td>
+                                <td>Rent</td>
+                                <td>2026-12-03</td>
+                            </tr>
+
+                            <tr>
+                                <td>Movie Night</td>
+                                <td>KSh 1,200</td>
+                                <td>Entertainment</td>
+                                <td>2026-12-04</td>
+                            </tr>
+
+                            <tr>
+                                <td>Electricity</td>
+                                <td>KSh 1,500</td>
+                                <td>Utilities</td>
+                                <td>2026-12-05</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer" id="reports">
+                <p>&copy; 2026 SpendWise. Manage your money wisely.</p>
+            </footer>
 
         </main>
 

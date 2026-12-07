@@ -1,11 +1,17 @@
+
+/* =================================
+   SPENDWISE COLOR PALETTE
+================================= */
+
 :root {
-    --brand-color: #2563eb;
-    --accent-color: #10b981;
+    --brand-color: #173b57;
+    --accent-color: #0d9488;
     --surface-color: #ffffff;
-    --background-color: #f3f4f6;
-    --primary-text: #111827;
-    --secondary-text: #6b7280;
-    --border-color: #e5e7eb;
+    --background-color: #f1f5f9;
+    --primary-text: #172b3a;
+    --secondary-text: #64748b;
+    --border-color: #dbe4ec;
+    --table-even: #f0fdfa;
 }
 
 * {
@@ -14,65 +20,74 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background-color: var(--background-color);
     color: var(--primary-text);
 }
 
-/* Overall dashboard layout using CSS Grid */
+/* =================================
+   DASHBOARD LAYOUT
+================================= */
+
 .dashboard {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 240px 1fr;
 }
 
-/* Sidebar */
+/* =================================
+   SIDEBAR
+================================= */
+
 .sidebar {
-    background-color: var(--surface-color);
-    padding: 24px;
-    border-right: 1px solid var(--border-color);
+    background-color: var(--brand-color);
+    padding: 30px 22px;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--brand-color);
-    margin-bottom: 35px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 40px;
 }
 
 .navigation {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .nav-item {
     display: flex;
     align-items: center;
-    padding: 12px 14px;
+    padding: 13px 16px;
     text-decoration: none;
-    color: var(--secondary-text);
-    border-radius: 8px;
+    color: #dbeafe;
+    border-radius: 10px;
     transition: 250ms ease;
 }
 
 .nav-item:hover,
 .nav-item:focus {
-    background-color: var(--background-color);
-    color: var(--brand-color);
-}
-
-.nav-item.active {
-    background-color: var(--brand-color);
+    background-color: #28516d;
     color: white;
 }
 
-/* Main content */
-.main-content {
-    padding: 30px;
+.nav-item.active {
+    background-color: var(--accent-color);
+    color: white;
 }
 
-/* Header using Flexbox */
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.main-content {
+    padding: 35px;
+    min-width: 0;
+}
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -82,8 +97,10 @@ body {
 }
 
 .header h1 {
+    font-family: 'Poppins', sans-serif;
     margin: 0 0 8px;
     font-size: 30px;
+    color: var(--brand-color);
 }
 
 .header p {
@@ -94,20 +111,26 @@ body {
 .profile {
     display: flex;
     align-items: center;
+    padding: 12px 18px;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
 }
 
 .profile-name {
-    font-weight: bold;
+    font-weight: 700;
 }
 
-/* Cards using CSS Grid */
+/* =================================
+   DASHBOARD CARDS
+================================= */
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-/* Each card uses Flexbox */
 .category-card {
     display: flex;
     flex-direction: column;
@@ -116,25 +139,15 @@ body {
     padding: 24px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-color);
     border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-
-    transition:
-        transform 200ms ease,
-        box-shadow 200ms ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: 200ms ease;
 }
 
-/* Hover interaction */
 .category-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-}
-
-/* Keyboard focus interaction */
-.category-card:focus {
-    outline: 3px solid var(--brand-color);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.10);
 }
 
 .category-card h2 {
@@ -149,20 +162,177 @@ body {
 
 .category-card strong {
     margin-top: 20px;
-    font-size: 24px;
-    color: var(--brand-color);
+    font-size: 23px;
+    color: var(--accent-color);
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
+/* =================================
+   EXPENSE SECTIONS
+================================= */
 
+.expense-section {
+    margin-top: 30px;
+    padding: 28px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.expense-section h2 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--brand-color);
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.expense-section > p {
+    color: var(--secondary-text);
+    margin: 0 0 24px;
+}
+
+/* =================================
+   EXPENSE FORM
+================================= */
+
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-text);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--primary-text);
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    transition: 200ms ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+.add-button {
+    align-self: end;
+    padding: 14px 22px;
+    background-color: var(--accent-color);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 200ms ease;
+}
+
+.add-button:hover {
+    background-color: #0f766e;
+    transform: translateY(-2px);
+}
+
+.add-button:focus {
+    outline: 3px solid #99f6e4;
+    outline-offset: 3px;
+}
+
+/* =================================
+   EXPENSE TABLE
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: white;
+    text-align: left;
+}
+
+.expense-table th,
+.expense-table td {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.expense-table thead {
+    background-color: var(--brand-color);
+    color: white;
+}
+
+.expense-table th {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.expense-table tbody tr:nth-child(even) {
+    background-color: var(--table-even);
+}
+
+.expense-table tbody tr:hover {
+    background-color: #ccfbf1;
+}
+
+.expense-table td {
+    font-size: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 20px;
+    color: var(--secondary-text);
+    border-top: 1px solid var(--border-color);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
     .dashboard {
         grid-template-columns: 1fr;
     }
 
     .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
     }
 
     .navigation {
@@ -170,8 +340,14 @@ body {
         flex-wrap: wrap;
     }
 
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
     .main-content {
-        padding: 20px;
+        padding: 18px;
     }
 
     .header {
@@ -182,17 +358,18 @@ body {
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
-}
 
-/* Stretch goal: Dark theme */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --brand-color: #60a5fa;
-        --accent-color: #34d399;
-        --surface-color: #1f2937;
-        --background-color: #111827;
-        --primary-text: #f9fafb;
-        --secondary-text: #9ca3af;
-        --border-color: #374151;
+    .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-section {
+        padding: 18px;
+    }
+
+    .expense-table th,
+    .expense-table td {
+        padding: 10px;
+        font-size: 12px;
     }
 }
